@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UfraCad • Painel Acadêmico</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">UC</div>
+      <div class="brand-text">
+        <h1>UfraCad</h1>
+        <span>Gestão Acadêmica Full-Stack</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link active">📊 Painel Geral</a>
+      <a href="estudantes.html" class="nav-link">🎓 Estudantes (CRUD)</a>
+      <a href="professores.html" class="nav-link">👨‍🏫 Professores (CRUD)</a>
+    </nav>
+
+    <div class="sidebar-footer" id="sidebar-env-status">
+      <div><span class="status-dot"></span>Verificando ambiente...</div>
+      <div style="margin-top:4px;">Desenvolvimento Web • NAP 01</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h2>Painel Geral do Sistema Acadêmico</h2>
+        <p>Visão geral de estudantes e professores cadastrados no sistema.</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="estudantes.html" class="btn btn-primary">Gerenciar Estudantes</a>
+        <a href="professores.html" class="btn btn-secondary">Gerenciar Professores</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total de Estudantes</div>
+        <div class="kpi-value" id="kpi-total-estudantes">--</div>
+        <div class="kpi-sub" id="kpi-estudantes-ativos">Carregando...</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total de Professores</div>
+        <div class="kpi-value" id="kpi-total-professores">--</div>
+        <div class="kpi-sub" id="kpi-professores-doutores">Carregando...</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Últimos Estudantes Cadastrados</h3>
+        <a href="estudantes.html" class="btn btn-secondary btn-sm">Ver todos →</a>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Nome</th>
+              <th>Curso</th>
+              <th>Semestre</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recent-estudantes-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3 class="panel-title">Corpo Docente Recente</h3>
+        <a href="professores.html" class="btn btn-secondary btn-sm">Ver todos →</a>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>SIAPE</th>
+              <th>Nome</th>
+              <th>Área de Atuação</th>
+              <th>Titulação</th>
+            </tr>
+          </thead>
+          <tbody id="recent-professores-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
